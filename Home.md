@@ -84,13 +84,13 @@ Welcome to the DracoonSDK wiki!
 
 
 # Code simple:
-**get 10 min token (auto renewed at the end of the time)**
+**get token**
 ```vb
-Dim tkn = Await MediafireSDK.GetToken.Get10MinToken("user", "pass")
+Dim tkn = Await DracoonSDK.GetToken.GetToken("user", "pass")
 ```
 **set client**
 ```vb
-Dim Clnt As MediafireSDK.IClient = New MediafireSDK.MClient("token", "user", "pass")
+Dim Clnt As DracoonSDK.IClient = New DracoonSDK.DClient(tkn.token)
 ```
 **list rooms**
 ```vb.net
@@ -101,12 +101,11 @@ Next
 ```
 **list root files/folders**
 ```vb
-Dim RSLT = Await Clnt.ListRoot(fileOrFolder, Nothing, FoldersFilterEnum.public, Nothing, FoldersOrderByEnum.name, SortEnum.asc, 500, 1)
-For Each onz In RSLT.response.folder_content.FoldersList
-   DataGridView1.Rows.Add(onz.name, onz.FolderID, onz.total_files, onz.total_folders, onz.total_size, onz.folder_count, onz.file_count)
-Next
-For Each onz In RSLT.response.folder_content.FilesList
-   DataGridView1.Rows.Add(onz.name, onz.FileID, ISisFunctions.Bytes_To_KbMbGb.SetBytes(onz.size), onz.filetype, onz.mimetype, onz.ImgUrl, onz.links.normal_download)
+Dim TheFilter As New DracoonSDK.DClient.List_root_Filtering
+TheFilter.type.FilesFolders = FilesFoldersEnum.both
+Dim RSLT = Await CLNT.ListRoot(TheFilter, T_RootID.Text, 20, 0, SortEnum.size, OrderEnum.asc)
+For Each onz In RSLT.itemsList
+    DataGridView1.Rows.Add(onz.name, onz.File_Folder.ToString, ConvSize(onz.size), onz.id)
 Next
 ```
 **upload local file (without progress tracking)**
@@ -122,5 +121,5 @@ Dim prog_ReportCls As New Progress(Of MediafireSDK.ReportStatus)(Sub(ReportClass
                    ProgressBar1.Value = CInt(ReportClass.ProgressPercentage)
                    Label2.Text = CStr(ReportClass.TextStatus)
                    End Sub)
-Dim RSLT = Clnt.UploadLocalFile("C:\ureWiz.png", UploadTypes.FilePath, "DestinationFolderID", "ureWiz.png", IfAlreadyExist.keep, prog_ReportCls , UploadCancellationToken.Token)
+Dim RSLT = Await CLNT.UploadLocalFile("C:\ureWiz.png", folderid, ClassificationEnum.Public, UploadTypes.FilePath, "ureWiz.png", prog_ReportCls , UploadCancellationToken.Token)
 ```
