@@ -92,6 +92,13 @@ Dim tkn = Await MediafireSDK.GetToken.Get10MinToken("user", "pass")
 ```vb
 Dim Clnt As MediafireSDK.IClient = New MediafireSDK.MClient("token", "user", "pass")
 ```
+**list rooms**
+```vb.net
+Dim RSLT = Await CLNT.ListRooms(20, 0, SortEnum.size, OrderEnum.asc)
+For Each onz In RSLT.RoomsList
+    DataGridView1.Rows.Add(onz.name, onz.id)
+Next
+```
 **list root files/folders**
 ```vb
 Dim RSLT = Await Clnt.ListRoot(fileOrFolder, Nothing, FoldersFilterEnum.public, Nothing, FoldersOrderByEnum.name, SortEnum.asc, 500, 1)
@@ -105,7 +112,7 @@ Next
 **upload local file (without progress tracking)**
 ```vb.net
 Dim UploadCancellationToken As New Threading.CancellationTokenSource()
-Dim RSLT = Clnt.UploadLocalFile("C:\ureWiz.png", UploadTypes.FilePath, "DestinationFolderID", "ureWiz.png", IfAlreadyExist.keep, nothing, UploadCancellationToken.Token)
+Dim RSLT = Await CLNT.UploadLocalFile("C:\ureWiz.png", 7992368, ClassificationEnum.Public, UploadTypes.FilePath, "ureWiz.png", nothing, UploadCancellationToken.Token)
 ```
 **upload local file with progress tracking**
 ```vb.net
