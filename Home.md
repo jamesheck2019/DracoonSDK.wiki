@@ -1,9 +1,17 @@
 Welcome to the DracoonSDK wiki!
 
-`Download`
-[https://github.com/jamesheck2019/DracoonSDK/releases](https://github.com/jamesheck2019/DracoonSDK/releases)<br>
+`Download:`[https://github.com/loudKode/DracoonSDK/releases](https://github.com/loudKode/DracoonSDK/releases)<br>
+`NuGet:`
+[![NuGet](https://img.shields.io/nuget/v/DeQmaTech.DracoonSDK.svg?style=flat-square&logo=nuget)](https://www.nuget.org/packages/DeQmaTech.DracoonSDK)<br>
 
-[![NuGet version (BlackBeltCoder.Silk)](https://img.shields.io/nuget/v/DeQmaTech.DracoonSDK.svg?style=plastic)](https://www.nuget.org/packages/DeQmaTech.DracoonSDK/)
+**Features**
+* Assemblies for .NET 4.5.2 and .NET Standard 2.0
+* Just one external reference (Newtonsoft.Json)
+* Easy installation using NuGet
+* Upload/Download tracking support
+* Proxy Support
+* Upload/Download cancellation support
+
 
 # List of functions:
 * GetParents
