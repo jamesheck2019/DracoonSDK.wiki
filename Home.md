@@ -100,6 +100,11 @@ Dim tkn = Await DracoonSDK.GetToken.GetToken("user", "pass")
 ```vb
 Dim Clnt As DracoonSDK.IClient = New DracoonSDK.DClient(tkn.token)
 ```
+**set client with proxy**
+```vb
+Dim m_proxy = New DracoonSDK.ProxyConfig With {.SetProxy = True, .ProxyIP = "172.0.0.0", .ProxyPort = 80, .ProxyUsername = "usr", .ProxyPassword = "pas"}
+Dim Clnt As DracoonSDK.IClient = New DracoonSDK.DClient(tkn.token,m_proxy)
+```
 **list rooms**
 ```vb.net
 Dim RSLT = Await CLNT.ListRooms(20, 0, SortEnum.size, OrderEnum.asc)
